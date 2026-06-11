@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Ansible
+*.retry
+
+# OS
+Thumbs.db
+.DS_Store
+
+# SSH
+*.pem
+id_rsa
+id_ed25519
