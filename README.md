@@ -2,11 +2,15 @@
 
 > Infrastructure as Code (IaC) project that automates Linux server provisioning, configuration, hardening, and application deployment using Terraform, VirtualBox, and Ansible.
 
+---
+
 ## Overview
 
 InfraForge demonstrates a complete DevOps workflow by combining infrastructure provisioning with configuration management.
 
-The project provisions Ubuntu virtual machines using Terraform and VirtualBox, then uses Ansible to automate server configuration, security hardening, firewall management, package installation, and web application deployment.
+The project provisions Ubuntu virtual machines using Terraform and VirtualBox, then uses Ansible to automate server configuration, SSH hardening, firewall management, package installation, and web application deployment.
+
+---
 
 ## Features
 
@@ -26,29 +30,28 @@ The project provisions Ubuntu virtual machines using Terraform and VirtualBox, t
 
 ## Architecture
 
-```text
-Windows Host
-│
-├── Terraform
-│      │
-│      ▼
-│  VirtualBox
-│
-├── infraforge-dev
-│     (Ansible Control Node)
-│            │
-│            │ SSH Key Authentication
-│            ▼
-└── infraforge-vm
-      (Managed Node)
-            │
-            ▼
-       Nginx Web Server
-```
+<img src="docs/Diagrams/InfraForge-Architecture.png" width="100%">
 
-Detailed architecture documentation:
+Detailed documentation:
 
-* [Architecture](docs/architecture.md)
+* [Architecture Documentation](docs/architecture.md)
+
+---
+
+## Project Workflow
+
+<img src="docs/Diagrams/InfraForge-Workflow.png" width="100%">
+
+This workflow demonstrates the complete automation lifecycle:
+
+1. Terraform provisions infrastructure.
+2. VirtualBox creates and manages virtual machines.
+3. SSH establishes secure trust between nodes.
+4. Ansible configures the target system.
+5. Security controls are applied.
+6. Nginx is deployed and configured.
+7. A sample application is deployed.
+8. Verification tasks validate the environment.
 
 ---
 
@@ -71,12 +74,14 @@ Detailed architecture documentation:
 ```text
 InfraForge/
 ├── ansible/
-│   ├── inventory.ini.example
-│   ├── ansible.cfg
 │   ├── playbooks/
-│   └── roles/
+│   ├── roles/
+│   ├── ansible.cfg
+│   ├── inventory.ini.example
 │
 ├── docs/
+│   ├── Diagrams/
+│   ├── screenshots/
 │   ├── architecture.md
 │   ├── terraform-workflow.md
 │   ├── ansible-workflow.md
@@ -86,6 +91,7 @@ InfraForge/
 │
 ├── terraform/
 │   ├── main.tf
+│   ├── providers.tf
 │   ├── variables.tf
 │   ├── outputs.tf
 │   └── terraform.tfvars.example
@@ -113,7 +119,7 @@ Create a local Terraform configuration file:
 cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 ```
 
-Update values as needed.
+Update the values for your environment.
 
 ### Configure Ansible
 
@@ -123,7 +129,7 @@ Create a local inventory file:
 cp ansible/inventory.ini.example ansible/inventory.ini
 ```
 
-Update the target host information.
+Update the target host details.
 
 ---
 
@@ -131,27 +137,10 @@ Update the target host information.
 
 Terraform is responsible for infrastructure provisioning and VM lifecycle management.
 
-### Initialize
-
 ```bash
 terraform init
-```
-
-### Validate
-
-```bash
 terraform validate
-```
-
-### Plan
-
-```bash
 terraform plan
-```
-
-### Apply
-
-```bash
 terraform apply
 ```
 
@@ -163,15 +152,13 @@ Detailed documentation:
 
 ## Ansible Workflow
 
-Ansible is responsible for server configuration, security hardening, and application deployment.
-
-### Verify Connectivity
+Verify connectivity:
 
 ```bash
 ansible all -i inventory.ini -m ping
 ```
 
-### Execute Playbook
+Execute the playbook:
 
 ```bash
 ansible-playbook playbooks/site.yml
@@ -229,55 +216,19 @@ Detailed documentation:
 
 ## Deployment Verification
 
-The deployed Nginx application serves a custom landing page:
-
-```html
-<h1>InfraForge Deployment Successful</h1>
-```
-
-Verification tasks confirm:
-
-* Git installation
-* Python installation
-* Nginx service status
-* SSH connectivity
-* Firewall configuration
-
-Example verification output:
-
-```text
-git version 2.53.0
-Python 3.14.4
-nginx.service: running
-```
-
----
-
-## Screenshots
+The deployed application is served through Nginx and validated through automated verification tasks.
 
 ### Terraform Provisioning
 
-> Add screenshot here
-
-```text
-docs/screenshots/terraform-apply.png
-```
+<img src="docs/screenshots/terraform-apply.png" width="100%">
 
 ### Ansible Configuration
 
-> Add screenshot here
-
-```text
-docs/screenshots/ansible-playbook-success.png
-```
+<img src="docs/screenshots/Ansible-playbook-success.png" width="100%">
 
 ### Application Deployment
 
-> Add screenshot here
-
-```text
-docs/screenshots/infraforge-webpage.png
-```
+<img src="docs/screenshots/infraforge-webpage.png" width="100%">
 
 ---
 
