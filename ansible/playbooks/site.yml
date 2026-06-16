@@ -1,0 +1,11 @@
+---
+- name: InfraForge Configuration
+  hosts: infraforge
+  become: yes
+
+  roles:
+    - common
+    - nginx
+    - security
+    - ssh_hardening
+    - verification

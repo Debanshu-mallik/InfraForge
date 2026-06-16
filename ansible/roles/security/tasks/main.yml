@@ -1,0 +1,27 @@
+---
+- name: Create deployment user
+  user:
+    name: deploy
+    shell: /bin/bash
+    groups: sudo
+    append: yes
+    create_home: yes
+
+- name: Install UFW
+  apt:
+    name: ufw
+    state: present
+
+- name: Allow SSH
+  ufw:
+    rule: allow
+    port: "22"
+
+- name: Allow HTTP
+  ufw:
+    rule: allow
+    port: "80"
+
+- name: Enable UFW
+  ufw:
+    state: enabled

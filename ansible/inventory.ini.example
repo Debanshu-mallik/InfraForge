@@ -1,0 +1,5 @@
+[infraforge]
+infraforge-vm ansible_host=<TARGET_IP> ansible_user=<USERNAME>
+
+[infraforge:vars]
+ansible_python_interpreter=/usr/bin/python3

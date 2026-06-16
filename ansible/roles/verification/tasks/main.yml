@@ -1,0 +1,22 @@
+---
+- name: Verify Git
+  command: git --version
+  register: git_check
+  changed_when: false
+
+- debug:
+    var: git_check.stdout
+
+- name: Verify Python
+  command: python3 --version
+  register: python_check
+  changed_when: false
+
+- debug:
+    var: python_check.stdout
+
+- name: Verify Nginx
+  service_facts:
+
+- debug:
+    var: ansible_facts.services['nginx.service'].state
