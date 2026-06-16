@@ -30,7 +30,7 @@ The project provisions Ubuntu virtual machines using Terraform and VirtualBox, t
 
 ## Architecture
 
-<img src="docs/Diagrams/InfraForge-Architecture.png" width="100%">
+<img src="docs/diagrams/InfraForge-Architecture.png" width="100%">
 
 Detailed documentation:
 
@@ -40,7 +40,7 @@ Detailed documentation:
 
 ## Project Workflow
 
-<img src="docs/Diagrams/InfraForge-Workflow.png" width="100%">
+<img src="docs/diagrams/InfraForge-Workflow.png" width="100%">
 
 This workflow demonstrates the complete automation lifecycle:
 
